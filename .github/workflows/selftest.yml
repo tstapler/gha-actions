@@ -339,10 +339,13 @@ jobs:
       - name: Pinned bazelisk and the .bazelversion Bazel are in use
         env:
           BAZELISK_OUT: ${{ steps.bazel.outputs.version }}
+          BAZEL_DIR: ${{ steps.bazel.outputs.path }}
         run: |
-          [ "$BAZELISK_OUT" = "1.30.0" ]
+          [ "$BAZELISK_OUT" = "1.30.0" ] && [ "$USE_BAZEL_VERSION" = "9.3.2" ]
+          # The runner image ships its own bazel; ours has to win.
+          [ "$(command -v bazel)" = "$BAZEL_DIR/bazel" ]
           cd test/fixtures/rust-bazel
-          [ "$(bazel --version)" = "bazel $USE_BAZEL_VERSION" ]
+          [ "$(bazel --version)" = "bazel 9.3.2" ]
 
   # Real Bazel + rules_rust on the three release runners: the pinned bazelisk installs and verifies,
   # .bazelversion selects Bazel, and the fixture builds and packages into a verifiable archive.
