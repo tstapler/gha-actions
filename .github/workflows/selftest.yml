@@ -305,7 +305,7 @@ jobs:
   setup-git-cliff:
     strategy:
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
@@ -321,6 +321,28 @@ jobs:
           CLIFF_OUT: ${{ steps.cliff.outputs.version }}
         run: |
           [ "$(git-cliff --version)" = "git-cliff $CLIFF_OUT" ] && [ "$CLIFF_OUT" = "2.14.2" ]
+
+  # Intel macOS is not a Rust release target, so check the setup action on its own there.
+  setup-bazel-macos-intel:
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./setup-bazel
+        id: bazel
+        with:
+          working-directory: test/fixtures/rust-bazel
+
+      - name: Pinned bazelisk and the .bazelversion Bazel are in use
+        env:
+          BAZELISK_OUT: ${{ steps.bazel.outputs.version }}
+        run: |
+          [ "$BAZELISK_OUT" = "1.30.0" ]
+          cd test/fixtures/rust-bazel
+          [ "$(bazel --version)" = "bazel $USE_BAZEL_VERSION" ]
 
   # Real Bazel + rules_rust on the three release runners: the pinned bazelisk installs and verifies,
   # .bazelversion selects Bazel, and the fixture builds and packages into a verifiable archive.

@@ -173,15 +173,17 @@ done
 assert_eq "bazelisk linux amd64" "$(url_of setup-bazel BAZELISK_VERSION 1.30.0 Linux x86_64)" "https://github.com/bazelbuild/bazelisk/releases/download/v1.30.0/bazelisk-linux-amd64"
 assert_eq "bazelisk linux arm64" "$(url_of setup-bazel BAZELISK_VERSION v1.30.0 Linux aarch64)" "https://github.com/bazelbuild/bazelisk/releases/download/v1.30.0/bazelisk-linux-arm64"
 assert_eq "bazelisk mac arm64" "$(url_of setup-bazel BAZELISK_VERSION 1.30.0 Darwin arm64)" "https://github.com/bazelbuild/bazelisk/releases/download/v1.30.0/bazelisk-darwin-arm64"
+assert_eq "bazelisk mac intel" "$(url_of setup-bazel BAZELISK_VERSION 1.30.0 Darwin x86_64)" "https://github.com/bazelbuild/bazelisk/releases/download/v1.30.0/bazelisk-darwin-amd64"
 assert_contains "bazelisk rejects latest" "$(url_of setup-bazel BAZELISK_VERSION latest Linux x86_64)" "no 'latest'"
 assert_contains "bazelisk rejects unsupported platform" "$(url_of setup-bazel BAZELISK_VERSION 1.30.0 Linux riscv64)" "unsupported platform"
-for a in linux-amd64 linux-arm64 darwin-arm64; do
+for a in linux-amd64 linux-arm64 darwin-amd64 darwin-arm64; do
   assert_contains "bazelisk checksum recorded for $a" "$(cat "$root/setup-bazel/checksums.txt")" "bazelisk-$a"
 done
 assert_eq "git-cliff linux amd64" "$(url_of setup-git-cliff GIT_CLIFF_VERSION 2.14.2 Linux x86_64)" "https://github.com/orhun/git-cliff/releases/download/v2.14.2/git-cliff-2.14.2-x86_64-unknown-linux-gnu.tar.gz"
 assert_eq "git-cliff mac arm64" "$(url_of setup-git-cliff GIT_CLIFF_VERSION v2.14.2 Darwin arm64)" "https://github.com/orhun/git-cliff/releases/download/v2.14.2/git-cliff-2.14.2-aarch64-apple-darwin.tar.gz"
+assert_eq "git-cliff mac intel" "$(url_of setup-git-cliff GIT_CLIFF_VERSION 2.14.2 Darwin x86_64)" "https://github.com/orhun/git-cliff/releases/download/v2.14.2/git-cliff-2.14.2-x86_64-apple-darwin.tar.gz"
 assert_contains "git-cliff rejects latest" "$(url_of setup-git-cliff GIT_CLIFF_VERSION latest Linux x86_64)" "no 'latest'"
-for t in x86_64-unknown-linux-gnu aarch64-unknown-linux-gnu aarch64-apple-darwin; do
+for t in x86_64-unknown-linux-gnu aarch64-unknown-linux-gnu x86_64-apple-darwin aarch64-apple-darwin; do
   assert_contains "git-cliff checksum recorded for $t" "$(cat "$root/setup-git-cliff/checksums.txt")" "git-cliff-2.14.2-$t.tar.gz"
 done
 

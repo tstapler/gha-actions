@@ -21,6 +21,7 @@ arch=${UNAME_M:-$(uname -m)}
 case "$os/$arch" in
   Linux/x86_64)                  triple=x86_64-unknown-linux-gnu ;;
   Linux/aarch64 | Linux/arm64)   triple=aarch64-unknown-linux-gnu ;;
+  Darwin/x86_64)                 triple=x86_64-apple-darwin ;;
   Darwin/arm64 | Darwin/aarch64) triple=aarch64-apple-darwin ;;
   *) echo "setup-git-cliff: unsupported platform $os/$arch" >&2; exit 1 ;;
 esac
