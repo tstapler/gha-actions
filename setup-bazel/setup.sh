@@ -29,8 +29,9 @@ arch=${UNAME_M:-$(uname -m)}
 case "$os/$arch" in
   Linux/x86_64)                  asset=bazelisk-linux-amd64 ;;
   Linux/aarch64 | Linux/arm64)   asset=bazelisk-linux-arm64 ;;
+  Darwin/x86_64)                 asset=bazelisk-darwin-amd64 ;;
   Darwin/arm64 | Darwin/aarch64) asset=bazelisk-darwin-arm64 ;;
-  *) echo "setup-bazel: unsupported platform $os/$arch (supported: linux amd64/arm64, macOS arm64)" >&2; exit 1 ;;
+  *) echo "setup-bazel: unsupported platform $os/$arch (supported: linux and macOS, amd64/arm64)" >&2; exit 1 ;;
 esac
 
 base=${DOWNLOAD_BASE:-https://github.com/bazelbuild/bazelisk/releases/download/v$version}

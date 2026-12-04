@@ -94,7 +94,9 @@ jobs:
           W: ${{ steps.sim.outputs.workers-max }}
         run: |
           echo "gradle=$G kotlin=$K workers=$W"
-          [ "$G" = 1152 ] && [ "$K" = 2304 ] && [ "$W" = 1 ]
+          [ "$G" = 1152 ]
+          [ "$K" = 2304 ]
+          [ "$W" = 1 ]
           [ $(( G + K + W * 1024 )) -lt 7168 ]
           grep -q "^kotlin.daemon.jvmargs=-Xmx${K}m$" ~/.gradle/gradle.properties
           rm ~/.gradle/gradle.properties
@@ -299,13 +301,15 @@ jobs:
           BUF_OUT: ${{ steps.buf.outputs.version }}
           PROTOC_OUT: ${{ steps.protoc.outputs.version }}
         run: |
-          [ "$(buf --version)" = "$BUF_OUT" ] && [ "$BUF_OUT" = "1.50.0" ]
-          [ "$(protoc --version)" = "libprotoc $PROTOC_OUT" ] && [ "$PROTOC_OUT" = "23.4" ]
+          [ "$(buf --version)" = "$BUF_OUT" ]
+          [ "$BUF_OUT" = "1.50.0" ]
+          [ "$(protoc --version)" = "libprotoc $PROTOC_OUT" ]
+          [ "$PROTOC_OUT" = "23.4" ]
 
   setup-git-cliff:
     strategy:
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
@@ -320,7 +324,34 @@ jobs:
         env:
           CLIFF_OUT: ${{ steps.cliff.outputs.version }}
         run: |
-          [ "$(git-cliff --version)" = "git-cliff $CLIFF_OUT" ] && [ "$CLIFF_OUT" = "2.14.2" ]
+          [ "$(git-cliff --version)" = "git-cliff $CLIFF_OUT" ]
+          [ "$CLIFF_OUT" = "2.14.2" ]
+
+  # Intel macOS is not a Rust release target, so check the setup action on its own there.
+  setup-bazel-macos-intel:
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./setup-bazel
+        id: bazel
+        with:
+          working-directory: test/fixtures/rust-bazel
+
+      - name: Pinned bazelisk and the .bazelversion Bazel are in use
+        env:
+          BAZELISK_OUT: ${{ steps.bazel.outputs.version }}
+          BAZEL_DIR: ${{ steps.bazel.outputs.path }}
+        run: |
+          [ "$BAZELISK_OUT" = "1.30.0" ]
+          [ "$USE_BAZEL_VERSION" = "9.3.2" ]
+          # The runner image ships its own bazel; ours has to win.
+          [ "$(command -v bazel)" = "$BAZEL_DIR/bazel" ]
+          cd test/fixtures/rust-bazel
+          [ "$(bazel --version)" = "bazel 9.3.2" ]
 
   # Real Bazel + rules_rust on the three release runners: the pinned bazelisk installs and verifies,
   # .bazelversion selects Bazel, and the fixture builds and packages into a verifiable archive.
@@ -351,7 +382,8 @@ jobs:
           BAZELISK_OUT: ${{ steps.bazel.outputs.version }}
           BAZEL_OUT: ${{ steps.bazel.outputs.bazel-version }}
         run: |
-          [ "$BAZELISK_OUT" = "1.30.0" ] && [ "$BAZEL_OUT" = "9.3.2" ]
+          [ "$BAZELISK_OUT" = "1.30.0" ]
+          [ "$BAZEL_OUT" = "9.3.2" ]
           [ "$USE_BAZEL_VERSION" = "9.3.2" ]
           cd test/fixtures/rust-bazel
           [ "$(bazel --version)" = "bazel 9.3.2" ]
