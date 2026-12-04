@@ -299,8 +299,10 @@ jobs:
           BUF_OUT: ${{ steps.buf.outputs.version }}
           PROTOC_OUT: ${{ steps.protoc.outputs.version }}
         run: |
-          [ "$(buf --version)" = "$BUF_OUT" ] && [ "$BUF_OUT" = "1.50.0" ]
-          [ "$(protoc --version)" = "libprotoc $PROTOC_OUT" ] && [ "$PROTOC_OUT" = "23.4" ]
+          [ "$(buf --version)" = "$BUF_OUT" ]
+          [ "$BUF_OUT" = "1.50.0" ]
+          [ "$(protoc --version)" = "libprotoc $PROTOC_OUT" ]
+          [ "$PROTOC_OUT" = "23.4" ]
 
   setup-git-cliff:
     strategy:
@@ -320,7 +322,8 @@ jobs:
         env:
           CLIFF_OUT: ${{ steps.cliff.outputs.version }}
         run: |
-          [ "$(git-cliff --version)" = "git-cliff $CLIFF_OUT" ] && [ "$CLIFF_OUT" = "2.14.2" ]
+          [ "$(git-cliff --version)" = "git-cliff $CLIFF_OUT" ]
+          [ "$CLIFF_OUT" = "2.14.2" ]
 
   # Intel macOS is not a Rust release target, so check the setup action on its own there.
   setup-bazel-macos-intel:
@@ -341,7 +344,8 @@ jobs:
           BAZELISK_OUT: ${{ steps.bazel.outputs.version }}
           BAZEL_DIR: ${{ steps.bazel.outputs.path }}
         run: |
-          [ "$BAZELISK_OUT" = "1.30.0" ] && [ "$USE_BAZEL_VERSION" = "9.3.2" ]
+          [ "$BAZELISK_OUT" = "1.30.0" ]
+          [ "$USE_BAZEL_VERSION" = "9.3.2" ]
           # The runner image ships its own bazel; ours has to win.
           [ "$(command -v bazel)" = "$BAZEL_DIR/bazel" ]
           cd test/fixtures/rust-bazel
@@ -376,7 +380,8 @@ jobs:
           BAZELISK_OUT: ${{ steps.bazel.outputs.version }}
           BAZEL_OUT: ${{ steps.bazel.outputs.bazel-version }}
         run: |
-          [ "$BAZELISK_OUT" = "1.30.0" ] && [ "$BAZEL_OUT" = "9.3.2" ]
+          [ "$BAZELISK_OUT" = "1.30.0" ]
+          [ "$BAZEL_OUT" = "9.3.2" ]
           [ "$USE_BAZEL_VERSION" = "9.3.2" ]
           cd test/fixtures/rust-bazel
           [ "$(bazel --version)" = "bazel 9.3.2" ]
