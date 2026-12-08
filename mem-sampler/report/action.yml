@@ -104,7 +104,7 @@ runs:
     - name: Sticky PR comment
       if: steps.paths.outputs.have-metrics == 'true' && inputs.comment == 'true' && github.event_name == 'pull_request'
       continue-on-error: true
-      uses: tstapler/benchdiff@3921c948d6d9cbc538a62d3808d979c06cc13a94 # v0.1.0
+      uses: tstapler/benchdiff@51fb90dd2a167281f7cef393701006fcda135d23 # v0.2.0
       with:
         head: ${{ inputs.metrics }}
         base: ${{ steps.base.outputs.file }}
