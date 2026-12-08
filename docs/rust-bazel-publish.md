@@ -157,4 +157,4 @@ Run it after `release` so a failed build never leaves a crate published without 
 - Every third-party action is pinned by commit SHA. bazelisk and git-cliff are pinned releases checked against recorded sha256 values, with no GitHub API call. bazelisk downloads Bazel itself later, outside that check.
 - Archives are checked again in `assemble` (`sha256sum --check`) before they are attached.
 - `persist-credentials: false` on every checkout.
-- `tstapler/gha-actions/*` is pinned to a commit of the branch that added these actions; move it to the merged or released commit.
+- `tstapler/gha-actions/*` is pinned to a commit on `main`; after changing one of these actions, move the pin to the merged commit.
