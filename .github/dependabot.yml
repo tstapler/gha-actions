@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - "/"
+      - "/*"
+      - "/*/*"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ["*"]
+    # self-references are bumped by hand: each bump would create a new commit to bump to
+    ignore:
+      - dependency-name: "tstapler/gha-actions*"
