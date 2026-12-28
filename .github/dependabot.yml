@@ -17,3 +17,9 @@ updates:
     # self-references are bumped by hand: each bump would create a new commit to bump to
     ignore:
       - dependency-name: "tstapler/gha-actions*"
+  - package-ecosystem: cargo
+    directory: /ci-trace
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
