@@ -1,0 +1,19 @@
+[package]
+name = "ci-trace"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+description = "Send GitHub Actions job and step timings to an OTLP collector as traces"
+license = "MIT"
+publish = false
+
+[dependencies]
+anyhow = "1.0.105"
+chrono = { version = "0.4.46", features = ["serde"] }
+clap = { version = "4.6.10", features = ["derive"] }
+opentelemetry-proto = { version = "0.33.1", default-features = false, features = ["gen-tonic", "trace"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+tokio = { version = "1.55.1", features = ["rt", "time"] }
+tonic = "0.14.11"

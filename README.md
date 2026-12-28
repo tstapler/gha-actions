@@ -19,6 +19,8 @@ Reusable composite actions for CI observability. Pin by commit SHA (or `@v0`).
 | `runner-monitor` | Thin wrapper over `step-security/workflow-telemetry-action` with safe defaults |
 | `otel-trace` | Thin wrapper over `corentinmusard/otel-cicd-action`; off unless an endpoint is set |
 
+Tool: [`ci-trace`](ci-trace/README.md), a Rust CLI that sends a repository's job and step timings to an OTLP collector from your own machine.
+
 Reusable workflow: [`rust-bazel-release.yml`](.github/workflows/rust-bazel-release.yml) builds a Bazel Rust binary on native runners, creates the GitHub Release with a git-cliff changelog, and updates a Homebrew tap. See [`docs/rust-bazel-publish.md`](docs/rust-bazel-publish.md).
 
 `docs/buildbuddy-evaluation.md` covers hosted Bazel BES and cache options.
